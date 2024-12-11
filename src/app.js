@@ -35,7 +35,11 @@ export class App {
     }
 
     initMiddleware() {
-        this.app.use(cors());
+        this.app.use(cors({
+            origin: '*',  // Allow requests from all origins
+            methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+            allowedHeaders: 'Content-Type, Authorization',  // You can add other allowed headers if needed
+        }));
         this.app.use(express.json());
     }
 
