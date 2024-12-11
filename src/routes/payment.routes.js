@@ -1,6 +1,7 @@
 import express from "express";
 import { errorHandler } from "../handlers/error.handlers.js";
 import PaymentController from "../controllers/payment.controllers.js";
+import { sendEmail } from "../services/email.service.js";
 const paymentRoute = express.Router();
 paymentRoute.post(
     "/create-payment-intent",
