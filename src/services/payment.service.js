@@ -1,6 +1,7 @@
 import createHttpError from "http-errors";
 import Stripe from 'stripe';
-
+import dotenv from 'dotenv'
+dotenv.config()
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 const paymentservices = {
@@ -24,6 +25,20 @@ const paymentservices = {
             clientSecret: paymentIntent.client_secret, ephemeralKey: ephemeralKey.secret,
             customer: customer.id,
         };
+
     },
+    async createConnectedAccount(email) {
+
+        const account = await stripe.accounts.create({
+            type: 'custom',
+            country: 'US', // Adjust for your region
+            email,
+            capabilities: {
+                transfers: { requested: true },
+            },
+        });
+        return account.id;
+
+    }
 }
 export default paymentservices;

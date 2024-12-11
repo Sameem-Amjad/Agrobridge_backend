@@ -11,7 +11,7 @@ const initSocket = (io) => {
         socket.on("sendLocation", (locationData) => {
             const { orderId, location, userId } = locationData;
 
-            if (!orderId || !location || !userId) {
+            if (!orderId || !location) {
                 return socket.emit("locationError", { error: "Invalid location data" });
             }
 
